@@ -1,0 +1,21 @@
+﻿@startuml
+scale 2
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName "DejaVu Serif"
+skinparam ArrowColor Black
+skinparam state {
+  BackgroundColor White
+  BorderColor Black
+  FontColor Black
+}
+skinparam stateStartColor Black
+skinparam stateEndColor Black
+
+[*] --> PENDING : API добавлен
+PENDING --> WORKING : первая проба\n(успех или неудача)
+WORKING --> WORKING : успех\nили неудача 1–2
+WORKING --> UNAVAILABLE : третья неудача подряд\n/ API_DOWN
+UNAVAILABLE --> UNAVAILABLE : неудача\n(счётчик растёт)
+UNAVAILABLE --> WORKING : успешная проба\n/ API_UP
+@enduml

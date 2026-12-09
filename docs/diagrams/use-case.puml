@@ -1,0 +1,58 @@
+﻿@startuml
+left to right direction
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName "DejaVu Serif"
+skinparam ArrowColor Black
+skinparam ArrowFontColor Black
+skinparam packageStyle rectangle
+skinparam linetype ortho
+skinparam nodesep 30
+skinparam ranksep 45
+
+skinparam actor {
+  BackgroundColor White
+  BorderColor Black
+  FontColor Black
+}
+skinparam usecase {
+  BackgroundColor White
+  BorderColor Black
+  FontColor Black
+}
+skinparam rectangle {
+  BackgroundColor White
+  BorderColor Black
+  FontColor Black
+}
+
+actor "Пользователь" as User
+actor "Планировщик\n(системное время)" as Scheduler
+actor "Проверяемый API" as ExternalApi
+actor "Почтовый сервис" as Mail
+actor "Telegram Bot API" as Telegram
+
+rectangle "ApiPulse" {
+  usecase "UC-01\nЗарегистрироваться и войти" as UC01
+  usecase "UC-02\nУправлять списком API" as UC02
+  usecase "UC-03\nПроверить доступность API" as UC03
+  usecase "UC-04\nПросмотреть панель статусов" as UC04
+  usecase "UC-05\nПолучить уведомление\nо сбое/восстановлении" as UC05
+  usecase "UC-06\nУправлять бюджетом и расходами" as UC06
+  usecase "UC-07\nПривязать Telegram" as UC07
+}
+
+User --> UC01
+User --> UC02
+User --> UC04
+User --> UC06
+User --> UC07
+
+Scheduler --> UC03
+
+UC03 --> ExternalApi
+UC05 --> Mail
+UC05 --> Telegram
+
+UC05 ..> UC03 : <<extend>>
+@enduml

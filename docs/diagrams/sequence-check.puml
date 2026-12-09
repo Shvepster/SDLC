@@ -1,0 +1,54 @@
+﻿@startuml
+autonumber
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName "DejaVu Serif"
+skinparam ArrowColor Black
+skinparam sequenceMessageAlign center
+skinparam sequence {
+  ArrowColor Black
+  LifeLineBorderColor Black
+  LifeLineBackgroundColor White
+  ParticipantBorderColor Black
+  ParticipantBackgroundColor White
+  ParticipantFontColor Black
+  ActorBorderColor Black
+  ActorBackgroundColor White
+  ActorFontColor Black
+}
+
+participant "CheckScheduler" as S
+participant "MonitoringService" as M
+participant "Repository\n(PostgreSQL)" as R
+participant "HttpApiProber" as P
+participant "Проверяемый API" as X
+participant "StatusEvaluator" as E
+participant "NotificationService" as N
+participant "Email / Telegram" as C
+
+loop каждые 5 секунд
+  S -> M : runDueChecks()
+  M -> R : claimDue(limit)\nFOR UPDATE SKIP LOCKED
+  R --> M : список API
+  loop для каждого API
+    M -> P : probe(api)
+    P -> X : HTTPS GET (таймаут 10 с)
+    alt успешный ответ
+      X --> P : 2xx / 3xx / 4xx
+    else 5xx или таймаут
+      X --> P : ошибка
+    end
+    P --> M : CheckResult
+    M -> E : evaluate(api, result)
+    E --> M : новое состояние + событие
+    M -> R : транзакция: результат,\nстатус, счётчик, уведомление
+    alt событие API_DOWN или API_UP
+      M -> N : dispatch(notification)
+      N -> C : send (до 3 попыток)
+      C --> N : статус доставки
+    else события нет
+      M -> M : ничего не отправлять
+    end
+  end
+end
+@enduml

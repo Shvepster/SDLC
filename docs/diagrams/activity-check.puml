@@ -1,0 +1,65 @@
+﻿@startuml
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName "DejaVu Serif"
+skinparam ArrowColor Black
+skinparam activityShape rectangle
+
+skinparam activity {
+  BackgroundColor White
+  BorderColor Black
+  FontColor Black
+  DiamondBackgroundColor White
+  DiamondBorderColor Black
+}
+skinparam swimlaneTitleFontStyle bold
+skinparam swimlane {
+  BorderColor Black
+  TitleBackgroundColor White
+  TitleFontColor Black
+  BackgroundColor White
+}
+
+|Планировщик|
+start
+:Выбрать API с next_check_at <= now()\n(FOR UPDATE SKIP LOCKED);
+:Сдвинуть next_check_at\nна интервал проверки;
+
+|HttpApiProber|
+:HTTPS GET, таймаут 10 с,\nбез редиректов;
+
+|StatusEvaluator|
+if (Проба успешна?) then (да)
+  :Сбросить consecutiveFailures;
+  :Статус WORKING;
+  if (Был UNAVAILABLE?) then (да)
+    :Событие API_UP;
+  else (нет)
+    :События нет;
+  endif
+else (нет)
+  :consecutiveFailures++;
+  if (Неудач >= 3?) then (да)
+    :Статус UNAVAILABLE;
+    :Событие API_DOWN;
+  else (нет)
+    :Статус WORKING;
+    :События нет;
+  endif
+endif
+
+|PostgreSQL|
+:Одна транзакция:\nрезультат, статус, счётчик,\nуведомление;
+
+|NotificationService|
+if (Событие есть?) then (да)
+  :Создать уведомление на экране;
+  :Отправить почту и Telegram\n(до 3 попыток);
+else (нет)
+  :Ничего не отправлять;
+endif
+
+|Планировщик|
+:Следующий API или такт;
+stop
+@enduml
