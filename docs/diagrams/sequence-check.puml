@@ -53,7 +53,10 @@ loop каждые 5 секунд
       activate C
       C --> N : статус доставки
       deactivate C
-      N -> N : сохранить статус доставки
+      N -> R : сохранить статус доставки
+      activate R
+      R --> N : статус сохранён
+      deactivate R
       deactivate N
     end
   end

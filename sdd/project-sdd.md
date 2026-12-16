@@ -548,7 +548,8 @@ sequenceDiagram
             opt событие API_DOWN или API_UP
                 M->>N: dispatch(notification)
                 N-)C: send (асинхронно, до 3 попыток)
-                N->>N: сохранить статус доставки
+                N->>R: сохранить статус доставки
+                R-->>N: статус сохранён
             end
         end
     end
