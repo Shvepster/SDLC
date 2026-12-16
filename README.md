@@ -12,11 +12,11 @@
 |----------|--------|------|
 | Спецификация требований (SRS) | 0.7 | [`srs/project-srs.md`](srs/project-srs.md) |
 | Карточки требований | — | [`srs/project-req.md`](srs/project-req.md) |
-| Описание дизайна (SDD) | 0.6 | [`sdd/project-sdd.md`](sdd/project-sdd.md) |
+| Описание дизайна (SDD) | 0.7 | [`sdd/project-sdd.md`](sdd/project-sdd.md) |
 | Глоссарий проекта | — | [`docs/glossary.md`](docs/glossary.md) |
 | Дополнительные спецификации (FURPS+) | — | [`docs/supplementary-specifications.md`](docs/supplementary-specifications.md) |
 | Описания прецедентов | — | [`docs/use-cases/README.md`](docs/use-cases/README.md) |
-| UML-диаграммы (PlantUML + PNG) | — | [`docs/diagrams/`](docs/diagrams/) |
+| UML-диаграммы (PlantUML, draw.io + PNG) | — | [`docs/diagrams/`](docs/diagrams/) |
 | План реализации по итерациям | v1–v3 | [`docs/plans/plan.md`](docs/plans/plan.md) |
 | Переписка с Заказчиком | 2 раунда | [`docs/correspondence/correspondence.md`](docs/correspondence/correspondence.md) |
 | Переписка (краткая версия для скриншотов) | — | [`docs/correspondence/correspondence-chat.md`](docs/correspondence/correspondence-chat.md) |
@@ -38,6 +38,7 @@
 | [ADR-0008](adr/0008-ssrf-url-validation.md) | Поэтапная защита от SSRF | accepted (этап 2 — в 1.1) | REQ-SEC-005, REQ-FUNC-001, REQ-FUNC-002 |
 | [ADR-0009](adr/0009-telegram-notifications.md) | Уведомления в Telegram через Bot API с long polling | accepted | REQ-FUNC-011, REQ-FUNC-004, REQ-REL-001 |
 | [ADR-0010](adr/0010-uml-dynamic-behavior-modeling.md) | Моделирование динамического поведения на UML 2.5 в текстовом виде | accepted | REQ-FUNC-001 … 011, REQ-SEC-001, REQ-SEC-005 |
+| [ADR-0011](adr/0011-uml-structural-models-drawio.md) | Моделирование статической структуры в draw.io (классы, компоненты, развёртывание) | accepted | REQ-FUNC-001 … 011, REQ-SEC-001 … 005, REQ-REL-001, REQ-PERF-002, REQ-AVAIL-001 |
 
 ## Итог согласования
 

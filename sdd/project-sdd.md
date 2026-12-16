@@ -2,13 +2,13 @@
 
 Для веб-приложения «ApiPulse»
 
-Версия 0.6
+Версия 0.7
 
 Подготовил Ледник Я.Ю., гр. 450501
 
 БГУИР, кафедра электронных вычислительных машин
 
-2026-11-25
+2026-12-16
 
 ## Оглавление
 
@@ -35,6 +35,7 @@
 | Ледник Я.Ю. | 2026-11-25 | Сверка с репозиторием и ADR: раздел 4 приведён к формату шаблона со ссылками на файлы `adr/`; устранены расхождения между представлениями 010 и 015 (перезапуск), 008 и приложением D (длина пароля), 019 и SRS («нет ответа»); дополнены приложение B (B1, B3, закрытые вопросы C2, C3, C8) | 0.4 |
 | Ледник Я.Ю. | 2026-11-25 | По итогам согласования с Заказчиком: SRS обновлён до v0.7 (добавлены REQ-FUNC-011, REQ-PERF-002, REQ-REL-001, REQ-AVAIL-001, снята пометка «предложено»); добавлен ADR-0009 (Telegram через long polling); приложение A пересчитано на 21 требование; добавлены ссылки на переписку и план v3, раздел 1.6 с итогами согласования; приложение D дополнено схемой распределения работ с junior-разработчиком | 0.5 |
 | Ледник Я.Ю. | 2026-12-09 | Добавлены UML-модели динамического поведения: представление 020 (варианты использования), представление 021 (активность проверки API), UML-версии последовательности и состояний в представлениях 009 и 014; добавлены ссылки на глоссарий, дополнительные спецификации и описания прецедентов; добавлен ADR-0010 | 0.6 |
+| Ледник Я.Ю. | 2026-12-16 | Добавлены UML-модели статической структуры: представления 022 (диаграмма классов), 023 (диаграмма компонентов), 024 (диаграмма развёртывания); добавлен ADR-0011 о моделировании структуры в draw.io | 0.7 |
 
 ---
 
@@ -89,7 +90,7 @@ SDD отвечает на вопрос **как** будет построено 
 |---|----------|-----|--------------|
 | 1 | SRS «ApiPulse», версия 0.7 | Нормативная | `../srs/project-srs.md` |
 | 2 | Карточки требований | Справочная | `../srs/project-req.md` |
-| 3 | ADR-0001 … ADR-0010 | Нормативная | `adr/` |
+| 3 | ADR-0001 … ADR-0011 | Нормативная | `adr/` |
 | 4 | История изменений SRS (включая v0.7) | Нормативная | `../srs/project-srs.md`, раздел «История изменений» |
 | 5 | Оценки сроков и планы итераций v1–v3 | Справочная | `../docs/plans/plan.md` |
 | 6 | Переписка с Заказчиком (раунды 1–2) | Справочная | `../docs/correspondence/correspondence.md` |
@@ -1007,6 +1008,55 @@ flowchart LR
 
 - **More Information**: REQ-FUNC-002, REQ-FUNC-003, REQ-FUNC-004, REQ-REL-001, REQ-PERF-002; SYS-FUNC-003 … SYS-FUNC-005, SYS-FUNC-007; ADR-0003, ADR-0010; представления 005, 009, 011, 014.
 
+### 022-class-model — Диаграмма классов
+
+- **ID**: 022-class-model
+- **Title**: Статическая структура классов ApiPulse
+- **Viewpoint**: Логическое представление
+- **Representation**:
+
+![Диаграмма классов ApiPulse](../docs/diagrams/005-class.png)
+
+Диаграмма классов уточняет представление 003 и показывает пакеты `web`, `application`, `domain`, `infrastructure`. Доменный слой содержит сущности `User`, `MonitoredApi`, `CheckResult`, `Notification`, `Expense` и перечисления `ApiStatus`, `NotificationKind`, `DeliveryStatus`, `ExpenseSource`. В прикладном слое расположены сервисы `AuthService`, `ApiManagementService`, `MonitoringService`, `NotificationService`, `ExpenseService`, `BudgetService`, `CsvImportService` и порты `ApiProber`, `UrlSafetyValidator`, `KeyCipher`, `NotificationChannel`, `MonitoredApiRepository`; в инфраструктурном слое — реализации портов `HttpApiProber`, `DefaultUrlSafetyValidator`, `AesKeyCipher`, `EmailChannel`, `TelegramChannel`, `JpaMonitoredApiRepository` и `CheckScheduler`; в веб-слое — REST-контроллеры.
+
+На диаграмме показаны атрибуты с видимостью и типами, операции с сигнатурами, ассоциации с кратностями, зависимости `«use»` и реализации интерфейсов. Например, `MonitoringService` использует `ApiProber`, `StatusEvaluator`, `NotificationService` и `MonitoredApiRepository`, а `HttpApiProber` реализует `ApiProber` и использует `UrlSafetyValidator` и `KeyCipher`.
+
+Исходник: `../docs/diagrams/005-class.drawio`; PNG: `../docs/diagrams/005-class.png`.
+
+- **More Information**: REQ-FUNC-001 … REQ-FUNC-011, REQ-SEC-001 … REQ-SEC-005; ADR-0001, ADR-0002, ADR-0005, ADR-0006, ADR-0008, ADR-0009, ADR-0011; представления 003, 006, 007, 008, 012.
+
+### 023-component-model — Диаграмма компонентов
+
+- **ID**: 023-component-model
+- **Title**: Компонентная структура ApiPulse
+- **Viewpoint**: Компонентное представление
+- **Representation**:
+
+![Диаграмма компонентов ApiPulse](../docs/diagrams/006-component.png)
+
+Диаграмма компонентов показывает контейнер `apipulse` (сервер Linux, Docker Compose) и внешнее окружение. Внутри выделены компоненты `application and domain` (сервисы, бизнес-правила `StatusEvaluator`, доменные модели и абстракции), `web` (Spring MVC и Security, `JwtCookieFilter`, REST-контроллеры, статика) и `infrastructure` (планировщик `CheckScheduler`, безопасность, HTTP-клиент `HttpApiProber`, каналы уведомлений, слой `Persistence` с JPA и Flyway). Внешние зависимости — проверяемые API (`HTTPS GET`), почтовый сервис (`SMTP`), Telegram Bot API (`HTTPS`) и PostgreSQL 16 (`JDBC`). Модульные тесты JUnit 5/Mockito и интеграционные тесты Testcontainers связаны с ядром и инфраструктурой только на этапе проверки.
+
+Исходник: `../docs/diagrams/006-component.drawio`; PNG: `../docs/diagrams/006-component.png`.
+
+- **More Information**: REQ-FUNC-001 … REQ-FUNC-011, REQ-PERF-001, REQ-PERF-002, REQ-REL-001; ADR-0001 … ADR-0009, ADR-0011; представления 006, 008, 015, 017.
+
+### 024-deployment-model — Диаграмма развёртывания
+
+- **ID**: 024-deployment-model
+- **Title**: Развёртывание ApiPulse в Docker Compose
+- **Viewpoint**: Физическое представление
+- **Representation**:
+
+![Диаграмма развёртывания ApiPulse](../docs/diagrams/007-deployment.png)
+
+На диаграмме развёртывания показаны устройства `«device»`, среды выполнения `«executionEnvironment»`, артефакты `«artifact»` и компоненты. Компьютер или планшет пользователя содержит браузер Chrome/Firefox/Edge с артефактом HTML/CSS/JavaScript. Сервер Linux (2 vCPU, 2 ГБ ОЗУ, 20 ГБ диска) содержит обратный прокси nginx/Caddy с TLS и контейнер `apipulse` (Java 21, Spring Boot 3) с артефактом `apipulse.jar` (пакеты `web`, `application`, `domain`, `infrastructure`, ресурсы `static/` и `db/migration/`). Отдельный контейнер `postgres:16` содержит артефакт `postgres` и том `pgdata`.
+
+Протоколы и порты: браузер — прокси `HTTPS 443`, прокси — приложение `HTTP 8080`, приложение — PostgreSQL `JDBC 5432`, почтовый сервис `SMTP 587`, Telegram Bot API `HTTPS 443`, проверяемые API `HTTPS GET`. Связи `«manifest»` показывают, что `apipulse.jar` реализует компонент ApiPulse, а `postgres` — компонент PostgreSQL 16.
+
+Исходник: `../docs/diagrams/007-deployment.drawio`; PNG: `../docs/diagrams/007-deployment.png`.
+
+- **More Information**: REQ-FUNC-001 … REQ-FUNC-011, REQ-SEC-001 … REQ-SEC-005, REQ-AVAIL-001; ADR-0001, ADR-0002, ADR-0003, ADR-0005, ADR-0009, ADR-0011; представления 004, 006, 008, 017.
+
 ---
 
 ## 4. Решения
@@ -1101,6 +1151,13 @@ flowchart LR
 - **Outcome**: Выбраны текстовые PlantUML-исходники в `../docs/diagrams/` с экспортом в PNG и описаниями в `../docs/use-cases/`. Диаграммы включены в представления 009, 014, 020 и 021; каждый элемент связан с требованиями SRS и решениями ADR. Mermaid остаётся для вспомогательных схем, где UML-нотация не требуется.
 - **More Information**: [`adr/0010-uml-dynamic-behavior-modeling.md`](../adr/0010-uml-dynamic-behavior-modeling.md); ADR-0010; представления 009, 014, 020, 021.
 
+- **ID**: 0011-uml-structural-models-drawio
+- **Title**: Моделирование статической структуры ApiPulse в draw.io
+- **Context**: Для лабораторной работы №6 необходимо дополнить SDD диаграммами классов, компонентов и развёртывания и объяснить механизмы их построения и связи в ADR.
+- **Options**: draw.io (`.drawio` + PNG); PlantUML для всех диаграмм; только Mermaid; проприетарная CASE-среда.
+- **Outcome**: Выбран draw.io для диаграмм `005-class`, `006-component`, `007-deployment`; динамические модели остаются в PlantUML по ADR-0010. Диаграммы включены в SDD как представления 022, 023 и 024.
+- **More Information**: [`adr/0011-uml-structural-models-drawio.md`](../adr/0011-uml-structural-models-drawio.md); ADR-0011; представления 003, 004, 006, 008, 017, 022, 023, 024.
+
 ---
 
 Решения меньшего масштаба, для которых отдельный ADR не нужен (обратимые и локальные):
@@ -1148,7 +1205,7 @@ flowchart LR
 
 Покрытие: все 21 требование SRS v0.7 имеют хотя бы одно представление, системное требование и тест-кейс; требований без проектного решения нет.
 
-Представления 020-use-cases и 021-activity-check добавлены для UML-моделей динамического поведения; они относятся к функциональным требованиям REQ-FUNC-001 … REQ-FUNC-011 и не меняют покрытие, указанное выше.
+Представления 020-use-cases и 021-activity-check добавлены для UML-моделей динамического поведения; они относятся к функциональным требованиям REQ-FUNC-001 … REQ-FUNC-011 и не меняют покрытие, указанное выше. Представления 022-class-model, 023-component-model и 024-deployment-model дополняют статическую структуру и также не вводят новых требований.
 
 ### Приложение B. Замечания к SRS
 
