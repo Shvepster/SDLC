@@ -1,21 +1,13 @@
-﻿@startuml
-autonumber
-skinparam monochrome true
+@startuml
+title Диаграмма последовательности: UC-03 «Проверить доступность API»
+
+skinparam style strictuml
 skinparam shadowing false
-skinparam defaultFontName "DejaVu Serif"
+skinparam defaultFontName Arial
+skinparam sequenceMessageAlign left
 skinparam ArrowColor Black
-skinparam sequenceMessageAlign center
-skinparam sequence {
-  ArrowColor Black
-  LifeLineBorderColor Black
-  LifeLineBackgroundColor White
-  ParticipantBorderColor Black
-  ParticipantBackgroundColor White
-  ParticipantFontColor Black
-  ActorBorderColor Black
-  ActorBackgroundColor White
-  ActorFontColor Black
-}
+skinparam SequenceLifeLineBorderColor Black
+skinparam SequenceGroupBorderColor Black
 
 participant "CheckScheduler" as S
 participant "MonitoringService" as M
@@ -28,27 +20,43 @@ participant "Email / Telegram" as C
 
 loop каждые 5 секунд
   S -> M : runDueChecks()
+  activate M
   M -> R : claimDue(limit)\nFOR UPDATE SKIP LOCKED
+  activate R
   R --> M : список API
+  deactivate R
   loop для каждого API
     M -> P : probe(api)
+    activate P
     P -> X : HTTPS GET (таймаут 10 с)
+    activate X
     alt успешный ответ
       X --> P : 2xx / 3xx / 4xx
     else 5xx или таймаут
       X --> P : ошибка
     end
+    deactivate X
     P --> M : CheckResult
+    deactivate P
     M -> E : evaluate(api, result)
-    E --> M : новое состояние + событие
+    activate E
+    E --> M : новое состояние и событие
+    deactivate E
     M -> R : транзакция: результат,\nстатус, счётчик, уведомление
-    alt событие API_DOWN или API_UP
+    activate R
+    R --> M : транзакция зафиксирована
+    deactivate R
+    opt событие API_DOWN или API_UP
       M -> N : dispatch(notification)
-      N -> C : send (до 3 попыток)
+      activate N
+      N ->> C : send (до 3 попыток)
+      activate C
       C --> N : статус доставки
-    else события нет
-      M -> M : ничего не отправлять
+      deactivate C
+      N -> N : сохранить статус доставки
+      deactivate N
     end
   end
+  deactivate M
 end
 @enduml
