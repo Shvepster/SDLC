@@ -9,7 +9,7 @@
 | Состояния проверяемого API | [`state-api.drawio`](state-api.drawio) | [`state-api.png`](state-api.png) | PENDING → WORKING → UNAVAILABLE, удаление API |
 | Последовательность проверки | [`sequence-check.drawio`](sequence-check.drawio) | [`sequence-check.png`](sequence-check.png) | управление списком API, планировщик, проба, статус, внутреннее уведомление |
 | Классы | [`005-class.drawio`](005-class.drawio) | [`005-class.png`](005-class.png) | статическая структура типов, сервисов, портов и реализаций |
-| Компоненты | [`006-component.drawio`](006-component.drawio) | [`006-component.png`](006-component.png) | слои приложения, компоненты, внешние зависимости и тесты |
+| Компоненты | [`006-component.drawio`](006-component.drawio) | [`006-component.png`](006-component.png) | подсистемы Frontend, Backend и Infrastructure, компоненты, интерфейсы и внешние зависимости |
 | Развёртывание | [`007-deployment.drawio`](007-deployment.drawio) | [`007-deployment.png`](007-deployment.png) | устройства, среды выполнения, артефакты, протоколы и порты |
 
 ## Как пересобрать PNG
