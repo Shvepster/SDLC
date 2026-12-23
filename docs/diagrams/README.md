@@ -7,7 +7,7 @@
 | Варианты использования | [`use-case.puml`](use-case.puml) | [`use-case.png`](use-case.png) | актёры и прецеденты UC-01…UC-07 |
 | Активность проверки API | [`activity-check.puml`](activity-check.puml) | [`activity-check.png`](activity-check.png) | проверка, статус, уведомление, дорожки ответственности |
 | Состояния проверяемого API | [`state-api.puml`](state-api.puml) | [`state-api.png`](state-api.png) | PENDING → WORKING → UNAVAILABLE |
-| Последовательность проверки | [`sequence-check.puml`](sequence-check.puml) | [`sequence-check.png`](sequence-check.png) | планировщик, проба, статус, уведомление |
+| Последовательность проверки | [`sequence-check.puml`](sequence-check.puml) | [`sequence-check.png`](sequence-check.png) | управление списком API, планировщик, проба, статус, внутреннее уведомление |
 
 ## Как пересобрать PNG
 

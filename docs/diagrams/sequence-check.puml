@@ -9,14 +9,45 @@ skinparam ArrowColor Black
 skinparam SequenceLifeLineBorderColor Black
 skinparam SequenceGroupBorderColor Black
 
+actor "Пользователь" as U
+participant "ApiController" as AC
+participant "ApiManagementService" as AM
+participant "Repository\n(PostgreSQL)" as R
 participant "CheckScheduler" as S
 participant "MonitoringService" as M
-participant "Repository\n(PostgreSQL)" as R
 participant "HttpApiProber" as P
 participant "Проверяемый API" as X
 participant "StatusEvaluator" as E
 participant "NotificationService" as N
-participant "Email / Telegram" as C
+
+group Управление списком API
+  U -> AC : POST /api/apis\n(название, адрес, интервал, ключ?)
+  activate AC
+  AC -> AM : add(api, key)
+  activate AM
+  AM -> AM : проверить поля и адрес,\nзашифровать ключ доступа
+  AM -> R : save(api, userId,\nstatus = PENDING)
+  activate R
+  R --> AM : сохранённый API
+  deactivate R
+  AM --> AC : MonitoredApi
+  deactivate AM
+  AC --> U : 201 Created
+  deactivate AC
+
+  U -> AC : DELETE /api/apis/{id}
+  activate AC
+  AC -> AM : delete(userId, apiId)
+  activate AM
+  AM -> R : удалить API пользователя
+  activate R
+  R --> AM : удалено
+  deactivate R
+  AM --> AC : OK
+  deactivate AM
+  AC --> U : 204 No Content
+  deactivate AC
+end
 
 loop каждые 5 секунд
   S -> M : runDueChecks()
@@ -49,10 +80,7 @@ loop каждые 5 секунд
     opt событие API_DOWN или API_UP
       M -> N : dispatch(notification)
       activate N
-      N ->> C : send (до 3 попыток)
-      activate C
-      C --> N : статус доставки
-      deactivate C
+      N -> N : доставить уведомление\n(до 3 попыток)
       N -> R : сохранить статус доставки
       activate R
       R --> N : статус сохранён

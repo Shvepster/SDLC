@@ -524,14 +524,31 @@ Telegram (версия 0.3): бот вызывается методом `sendMes
 
 ```mermaid
 sequenceDiagram
+    actor U as Пользователь
+    participant AC as ApiController
+    participant AM as ApiManagementService
+    participant R as Repository (PostgreSQL)
     participant S as CheckScheduler
     participant M as MonitoringService
-    participant R as Repository (PostgreSQL)
     participant P as HttpApiProber
     participant X as Проверяемый API
     participant E as StatusEvaluator
     participant N as NotificationService
-    participant C as Каналы (Email, Telegram)
+    Note over U,N: Управление списком API
+    U->>AC: POST /api/apis (название, адрес, интервал, ключ?)
+    AC->>AM: add(api, key)
+    AM->>AM: проверить поля и адрес, зашифровать ключ доступа
+    AM->>R: save(api, userId, status = PENDING)
+    R-->>AM: сохранённый API
+    AM-->>AC: MonitoredApi
+    AC-->>U: 201 Created
+    U->>AC: DELETE /api/apis/{id}
+    AC->>AM: delete(userId, apiId)
+    AM->>R: удалить API пользователя
+    R-->>AM: удалено
+    AM-->>AC: OK
+    AC-->>U: 204 No Content
+    Note over U,N: Плановая проверка API
     loop каждые 5 секунд
         S->>M: runDueChecks()
         M->>R: claimDue(limit) FOR UPDATE SKIP LOCKED, next_check_at = now + interval
@@ -547,7 +564,7 @@ sequenceDiagram
             R-->>M: транзакция зафиксирована
             opt событие API_DOWN или API_UP
                 M->>N: dispatch(notification)
-                N-)C: send (асинхронно, до 3 попыток)
+                N->>N: доставить уведомление (до 3 попыток)
                 N->>R: сохранить статус доставки
                 R-->>N: статус сохранён
             end
@@ -555,7 +572,7 @@ sequenceDiagram
     end
 ```
 
-Диаграмма показывает основной сценарий. Если во время пробы API удалён, обновление строки не затрагивает ни одной записи, и результат отбрасывается. Отправка писем и сообщений Telegram выполняется после фиксации транзакции и не влияет на следующую проверку.
+Диаграмма показывает управление списком API пользователем (добавление и удаление через `ApiController` и `ApiManagementService` с сохранением в `Repository`) и основной сценарий плановой проверки. Если во время пробы API удалён, обновление строки не затрагивает ни одной записи, и результат отбрасывается. Уведомление создаётся в транзакции и после фиксации передаётся во внутренний `NotificationService`; внешние каналы доставки (SMTP, Telegram Bot API) находятся вне границы сервиса и на диаграмме не показаны.
 
 UML-версия диаграммы последовательности: `../docs/diagrams/sequence-check.puml` (PNG: `../docs/diagrams/sequence-check.png`).
 
