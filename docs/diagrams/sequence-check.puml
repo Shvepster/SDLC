@@ -26,7 +26,7 @@ group Управление списком API
   AC -> AM : add(api, key)
   activate AM
   AM -> AM : проверить поля и адрес,\nзашифровать ключ доступа
-  AM -> R : save(api, userId,\nstatus = PENDING)
+  AM -> R : save(api, userId,\nstatus = PENDING,\nnext_check_at = now())
   activate R
   R --> AM : сохранённый API
   deactivate R
