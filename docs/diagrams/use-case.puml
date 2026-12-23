@@ -6,7 +6,7 @@ skinparam defaultFontName "DejaVu Serif"
 skinparam ArrowColor Black
 skinparam ActorBorderColor Black
 skinparam packageStyle rectangle
-skinparam linetype ortho
+skinparam linetype polyline
 skinparam nodesep 30
 skinparam ranksep 45
 
@@ -27,10 +27,10 @@ skinparam rectangle {
 }
 
 actor "Пользователь" as User
-actor "Планировщик\n(системное время)" as Scheduler
-actor "Проверяемый API" as ExternalApi
-actor "Почтовый сервис\n(SMTP)" as Mail
-actor "Telegram Bot API" as Telegram
+rectangle "Планировщик\n(системное время)" <<system>> as Scheduler
+rectangle "Проверяемый API" <<system>> as ExternalApi
+rectangle "Почтовый сервис\n(SMTP)" <<system>> as Mail
+rectangle "Telegram Bot API" <<system>> as Telegram
 
 rectangle "ApiPulse" {
   usecase "UC-01\nЗарегистрироваться и войти" as UC01
@@ -58,5 +58,5 @@ UC05 --> Mail
 UC05 --> Telegram
 UC07 --> Telegram
 
-UC05 ..> UC03 : <<extend>>
+UC05 ..> UC03 : <<extend>>\n[есть событие API_DOWN или API_UP]
 @enduml

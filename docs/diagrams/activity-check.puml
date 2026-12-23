@@ -7,8 +7,17 @@ skinparam ActivityBackgroundColor White
 skinparam ActivityBorderColor Black
 skinparam ArrowColor Black
 
-|Планировщик|
+|Пользователь|
 start
+:Добавить проверяемый API;
+
+|ApiController / ApiManagementService|
+:Проверить поля и адрес,\nзашифровать ключ доступа;
+
+|Repository (PostgreSQL)|
+:Сохранить API в БД:\nstatus = PENDING,\nnext_check_at = now();
+
+|CheckScheduler / MonitoringService|
 :Выбрать API с next_check_at <= now()\n(FOR UPDATE SKIP LOCKED);
 :Сдвинуть next_check_at\nна интервал проверки;
 
@@ -26,26 +35,31 @@ if (Проба успешна?) then (да)
   endif
 else (нет)
   :consecutiveFailures++;
-  if (Неудач >= 3?) then (да)
-    :Статус UNAVAILABLE;
-    :Событие API_DOWN;
+  if (Был UNAVAILABLE?) then (да)
+    :Остаётся UNAVAILABLE;\nсчётчик растёт,\nсобытия нет;
   else (нет)
-    :Статус WORKING;
-    :События нет;
+    if (Неудач >= 3?) then (да)
+      :Статус UNAVAILABLE;\nсобытие API_DOWN;
+    else (нет)
+      :Статус WORKING;\nсобытия нет;
+    endif
   endif
 endif
 
-|PostgreSQL|
+|Repository (PostgreSQL)|
 :Одна транзакция:\nрезультат, статус, счётчик,\nуведомление;
 
 |NotificationService|
 if (Событие есть?) then (да)
-  :Отправить почту и Telegram\n(до 3 попыток);
+  :Передать уведомление\nво внутренние каналы\n(до 3 попыток);
 else (нет)
   :Ничего не отправлять;
 endif
 
-|Планировщик|
+|Пользователь|
+:Увидеть обновлённый статус\nна панели и уведомление;
+
+|CheckScheduler / MonitoringService|
 :Следующий API или такт;
 stop
 @enduml
