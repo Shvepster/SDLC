@@ -20,7 +20,7 @@ participant "Проверяемый API" as X
 participant "StatusEvaluator" as E
 participant "NotificationService" as N
 
-group Управление списком API
+alt Добавление API
   U -> AC : POST /api/apis\n(название, адрес, интервал, ключ?)
   activate AC
   AC -> AM : add(api, key)
@@ -34,7 +34,7 @@ group Управление списком API
   deactivate AM
   AC --> U : 201 Created
   deactivate AC
-
+else Удаление API
   U -> AC : DELETE /api/apis/{id}
   activate AC
   AC -> AM : delete(userId, apiId)

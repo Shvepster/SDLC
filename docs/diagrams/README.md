@@ -4,8 +4,8 @@
 
 | Диаграмма | Исходник | PNG | Назначение |
 |---|---|---|---|
-| Варианты использования | [`use-case.puml`](use-case.puml) | [`use-case.png`](use-case.png) | актёры и прецеденты UC-01…UC-07 |
-| Активность проверки API | [`activity-check.puml`](activity-check.puml) | [`activity-check.png`](activity-check.png) | проверка, статус, уведомление, дорожки ответственности |
+| Варианты использования | [`use-case.puml`](use-case.puml) | [`use-case.png`](use-case.png) | актёры (человек и системы `<<system>>`) и прецеденты UC-01…UC-07 |
+| Активность проверки API | [`activity-check.puml`](activity-check.puml) | [`activity-check.png`](activity-check.png) | добавление API, проверка, статус, внутреннее уведомление, дорожки ответственности |
 | Состояния проверяемого API | [`state-api.puml`](state-api.puml) | [`state-api.png`](state-api.png) | PENDING → WORKING → UNAVAILABLE, удаление API |
 | Последовательность проверки | [`sequence-check.puml`](sequence-check.puml) | [`sequence-check.png`](sequence-check.png) | управление списком API, планировщик, проба, статус, внутреннее уведомление |
 | Классы | [`005-class.drawio`](005-class.drawio) | [`005-class.png`](005-class.png) | статическая структура типов, сервисов, портов и реализаций |
@@ -35,3 +35,17 @@ draw.io -x -f png -s 2 -o 007-deployment.png 007-deployment.drawio
 - Актёры и прецеденты — [`../use-cases/README.md`](../use-cases/README.md).
 - Требования — `srs/project-srs.md`.
 - Представления и решения — `sdd/project-sdd.md`, `adr/0010-uml-dynamic-behavior-modeling.md`, `adr/0011-uml-structural-models-drawio.md`.
+
+## Трассируемость UML-модели
+
+| Прецедент | Activity (AD-01) | State (SM-01) | Sequence (SD-01) | Требования SRS |
+|---|---|---|---|---|
+| UC-01 Вход в систему | — | — | — | REQ-FUNC-010, REQ-SEC-001 |
+| UC-02 Управлять списком API | блок пользователя | создание `PENDING`, удаление | ветки добавления и удаления API | REQ-FUNC-001, REQ-SEC-003, REQ-SEC-005 |
+| UC-03 Проверить доступность API | основной поток | переходы статусов | цикл планировщика | REQ-FUNC-002 … REQ-FUNC-004, REQ-PERF-002, REQ-REL-001 |
+| UC-04 Просмотреть панель статусов | — | — | — | REQ-FUNC-003 |
+| UC-05 Получить уведомление | ветка события | события `API_DOWN`/`API_UP` | `opt dispatch` | REQ-FUNC-004, REQ-FUNC-011 |
+| UC-06 Управлять бюджетом и расходами | — | — | — | REQ-FUNC-005 … REQ-FUNC-009 |
+| UC-07 Привязать Telegram | — | — | — | REQ-FUNC-011 |
+
+Диаграммы детализируют главный сценарий мониторинга (UC-02 → UC-03 → UC-05). Для UC-01, UC-04, UC-06 и UC-07 отдельные диаграммы не строятся: вход — предусловие, панель использует результаты проверки, а бюджет и привязка Telegram описаны в `docs/use-cases/`.
