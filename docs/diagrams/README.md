@@ -1,29 +1,26 @@
 # UML-диаграммы ApiPulse
 
-Исходники диаграмм `use-case`, `activity-check` и `state-api` хранятся в текстовом формате PlantUML (`.puml`), диаграмма последовательности — в draw.io (`sequence-check.drawio`), рядом лежат PNG для отчёта и просмотра на GitHub. Диаграммы построены по SRS v0.7 и описаны в SDD (представления 009, 014, 020, 021).
+Исходники диаграмм динамического поведения хранятся в draw.io (`.drawio`), рядом лежат PNG для отчёта и просмотра на GitHub. Диаграммы построены по SRS v0.7 и описаны в SDD (представления 009, 014, 020, 021) и ADR-0010.
 
 | Диаграмма | Исходник | PNG | Назначение |
 |---|---|---|---|
-| Варианты использования | [`use-case.puml`](use-case.puml) | [`use-case.png`](use-case.png) | актёры (человек и системы `<<system>>`) и прецеденты UC-01…UC-07 |
-| Активность проверки API | [`activity-check.puml`](activity-check.puml) | [`activity-check.png`](activity-check.png) | добавление API, проверка, статус, внутреннее уведомление, дорожки ответственности |
-| Состояния проверяемого API | [`state-api.puml`](state-api.puml) | [`state-api.png`](state-api.png) | PENDING → WORKING → UNAVAILABLE |
+| Варианты использования | [`use-case.drawio`](use-case.drawio) | [`use-case.png`](use-case.png) | актёры (человек и системы `<<system>>`) и прецеденты UC-01…UC-07 |
+| Активность проверки API | [`activity-check.drawio`](activity-check.drawio) | [`activity-check.png`](activity-check.png) | добавление API, проверка, статус, внутреннее уведомление, дорожки ответственности |
+| Состояния проверяемого API | [`state-api.drawio`](state-api.drawio) | [`state-api.png`](state-api.png) | PENDING → WORKING → UNAVAILABLE, удаление API |
 | Последовательность проверки | [`sequence-check.drawio`](sequence-check.drawio) | [`sequence-check.png`](sequence-check.png) | управление списком API, планировщик, проба, статус, внутреннее уведомление |
 
 ## Как пересобрать PNG
 
-Локально с PlantUML и Java:
+Локально с draw.io desktop:
 
 ```bash
-plantuml -tpng use-case.puml activity-check.puml state-api.puml
-```
-
-Диаграмма последовательности (draw.io desktop):
-
-```bash
+draw.io -x -f png -s 2 -o use-case.png use-case.drawio
+draw.io -x -f png -s 2 -o activity-check.png activity-check.drawio
+draw.io -x -f png -s 2 -o state-api.png state-api.drawio
 draw.io -x -f png -s 2 -o sequence-check.png sequence-check.drawio
 ```
 
-Без локальной установки можно открыть `.puml` или `.drawio` в совместимом редакторе (например, diagrams.net) и сохранить PNG. После изменения `.puml`/`.drawio` PNG нужно обновить и закоммитить вместе с исходником.
+Без локальной установки можно открыть `.drawio` в совместимом редакторе (например, diagrams.net) и сохранить PNG. После изменения `.drawio` PNG нужно обновить и закоммитить вместе с исходником.
 
 ## Связь с документацией
 

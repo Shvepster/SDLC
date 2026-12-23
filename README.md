@@ -16,7 +16,7 @@
 | Глоссарий проекта | — | [`docs/glossary.md`](docs/glossary.md) |
 | Дополнительные спецификации (FURPS+) | — | [`docs/supplementary-specifications.md`](docs/supplementary-specifications.md) |
 | Описания прецедентов | — | [`docs/use-cases/README.md`](docs/use-cases/README.md) |
-| UML-диаграммы (PlantUML / draw.io + PNG) | — | [`docs/diagrams/`](docs/diagrams/) |
+| UML-диаграммы (draw.io + PNG) | — | [`docs/diagrams/`](docs/diagrams/) |
 | План реализации по итерациям | v1–v3 | [`docs/plans/plan.md`](docs/plans/plan.md) |
 | Переписка с Заказчиком | 2 раунда | [`docs/correspondence/correspondence.md`](docs/correspondence/correspondence.md) |
 | Переписка (краткая версия для скриншотов) | — | [`docs/correspondence/correspondence-chat.md`](docs/correspondence/correspondence-chat.md) |
