@@ -5,7 +5,7 @@
 | Диаграмма | Исходник | PNG | Назначение |
 |---|---|---|---|
 | Варианты использования | [`use-case.drawio`](use-case.drawio) | [`use-case.png`](use-case.png) | актёры (человек и системы `<<system>>`) и прецеденты UC-01…UC-07 |
-| Активность проверки API | [`activity-check.drawio`](activity-check.drawio) | [`activity-check.png`](activity-check.png) | добавление API, проверка, статус, внутреннее уведомление, дорожки ответственности |
+| Активность проверки API | [`activity-check.drawio`](activity-check.drawio) | [`activity-check.png`](activity-check.png) | блочные дорожки: добавление API, проверка, статус, внутреннее уведомление |
 | Состояния проверяемого API | [`state-api.drawio`](state-api.drawio) | [`state-api.png`](state-api.png) | PENDING → WORKING → UNAVAILABLE, удаление API |
 | Последовательность проверки | [`sequence-check.drawio`](sequence-check.drawio) | [`sequence-check.png`](sequence-check.png) | управление списком API, планировщик, проба, статус, внутреннее уведомление |
 | Классы | [`005-class.drawio`](005-class.drawio) | [`005-class.png`](005-class.png) | статическая структура типов, сервисов, портов и реализаций |
