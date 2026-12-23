@@ -528,8 +528,8 @@ sequenceDiagram
     participant I as Интерфейс
     participant B as Backend
     participant DB as База данных
-    participant S as Планировщик
     participant X as Проверяемый API
+    participant S as Планировщик
     alt Добавление API
         U->>I: отправить данные нового API (название, адрес, интервал, ключ?)
         I->>B: добавить API
