@@ -45,7 +45,7 @@ informed: тестировщик
 
 В пакете `application` находятся сервисы `AuthService`, `ApiManagementService`, `MonitoringService`, `NotificationService`, `ExpenseService`, `BudgetService`, `CsvImportService`, а также порты `ApiProber`, `UrlSafetyValidator`, `KeyCipher`, `NotificationChannel` и `MonitoredApiRepository`. В пакете `infrastructure` размещены реализации портов `HttpApiProber`, `DefaultUrlSafetyValidator`, `AesKeyCipher`, `EmailChannel`, `TelegramChannel`, `JpaMonitoredApiRepository` и планировщик `CheckScheduler`; в пакете `web` — REST-контроллеры.
 
-Связи показаны в соответствии с нотацией UML: ассоциации с кратностями (`User 1 — 0..* MonitoredApi/Notification/Expense`, `MonitoredApi 1 — 0..* CheckResult`), ссылки на поля (`MonitoringService` содержит ссылки на `ApiProber`, `StatusEvaluator`, `NotificationService`, `MonitoredApiRepository`), зависимость `«use»` (`ExpenseService` и `CsvImportService` используют `BudgetService`, `HttpApiProber` использует `UrlSafetyValidator` и `KeyCipher`), реализация интерфейсов (пунктирная линия с полым треугольником от реализации к интерфейсу).
+Связи показаны в соответствии с нотацией UML: ассоциации и композиции (`User` — `MonitoredApi`/`Notification`/`Expense`, `MonitoredApi` — `CheckResult`), ссылки на поля (`MonitoringService` содержит ссылки на `ApiProber`, `StatusEvaluator`, `NotificationService`, `MonitoredApiRepository`), зависимость `«use»` (`ExpenseService` и `CsvImportService` используют `BudgetService`, `HttpApiProber` использует `UrlSafetyValidator` и `KeyCipher`), реализация интерфейсов (пунктирная линия с полым треугольником от реализации к интерфейсу).
 
 ### Механизмы построения диаграммы компонентов
 

@@ -1035,7 +1035,7 @@ flowchart LR
 
 Диаграмма классов уточняет представление 003 и показывает пакеты `web`, `application`, `domain`, `infrastructure`. Доменный слой содержит сущности `User`, `MonitoredApi`, `CheckResult`, `Notification`, `Expense` и перечисления `ApiStatus`, `NotificationKind`, `DeliveryStatus`, `ExpenseSource`. В прикладном слое расположены сервисы `AuthService`, `ApiManagementService`, `MonitoringService`, `NotificationService`, `ExpenseService`, `BudgetService`, `CsvImportService` и порты `ApiProber`, `UrlSafetyValidator`, `KeyCipher`, `NotificationChannel`, `MonitoredApiRepository`; в инфраструктурном слое — реализации портов `HttpApiProber`, `DefaultUrlSafetyValidator`, `AesKeyCipher`, `EmailChannel`, `TelegramChannel`, `JpaMonitoredApiRepository` и `CheckScheduler`; в веб-слое — REST-контроллеры.
 
-На диаграмме показаны атрибуты с видимостью и типами, операции с сигнатурами, ассоциации с кратностями, зависимости `«use»` и реализации интерфейсов. Например, `MonitoringService` использует `ApiProber`, `StatusEvaluator`, `NotificationService` и `MonitoredApiRepository`, а `HttpApiProber` реализует `ApiProber` и использует `UrlSafetyValidator` и `KeyCipher`.
+На диаграмме показаны атрибуты с видимостью и типами, операции с сигнатурами, ассоциации и композиции, зависимости `«use»` и реализации интерфейсов. Например, `MonitoringService` использует `ApiProber`, `StatusEvaluator`, `NotificationService` и `MonitoredApiRepository`, а `HttpApiProber` реализует `ApiProber` и использует `UrlSafetyValidator` и `KeyCipher`.
 
 Исходник: `../docs/diagrams/005-class.drawio`; PNG: `../docs/diagrams/005-class.png`.
 
