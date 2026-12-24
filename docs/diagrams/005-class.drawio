@@ -1,6 +1,6 @@
 <mxfile host="app.diagrams.net">
   <diagram name="Диаграмма классов ApiPulse" id="Jjnb2qeXSAs5BwDYTfkd">
-    <mxGraphModel dx="2946" dy="1921" grid="0" gridSize="10" guides="0" tooltips="0" connect="0" arrows="0" fold="1" page="1" pageScale="1" pageWidth="1654" pageHeight="1169" math="0" shadow="0">
+    <mxGraphModel dx="3535" dy="2305" grid="0" gridSize="10" guides="0" tooltips="0" connect="0" arrows="0" fold="1" page="1" pageScale="1" pageWidth="1654" pageHeight="1169" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
@@ -484,7 +484,7 @@
             <mxPoint x="500" y="2753" as="targetPoint" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="MCk81QqA_Ljth1sdR5JK-139" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;arcSize=10;html=1;jettySize=auto;strokeColor=#000000;strokeWidth=1.1;endArrow=open;endFill=0;endSize=9;startArrow=none;" value="">
+        <mxCell id="MCk81QqA_Ljth1sdR5JK-139" edge="1" parent="1" source="MCk81QqA_Ljth1sdR5JK-30" style="edgeStyle=orthogonalEdgeStyle;rounded=1;arcSize=10;html=1;jettySize=auto;strokeColor=#000000;strokeWidth=1.1;endArrow=open;endFill=0;endSize=9;startArrow=none;exitX=0.5;exitY=1.032;exitDx=0;exitDy=0;exitPerimeter=0;" value="">
           <mxGeometry relative="1" as="geometry">
             <mxPoint x="660" y="1346" as="sourcePoint" />
             <mxPoint x="660" y="1396" as="targetPoint" />
@@ -693,7 +693,7 @@
           <mxGeometry height="18" width="56" x="1804" y="1228" as="geometry" />
         </mxCell>
         <mxCell id="MCk81QqA_Ljth1sdR5JK-170" parent="1" style="text;html=1;align=center;verticalAlign=middle;fontSize=10;fontFamily=Arial;fontColor=#000000;" value="-notifications" vertex="1">
-          <mxGeometry height="18" width="90" x="676" y="1360" as="geometry" />
+          <mxGeometry height="18" width="90" x="664" y="1356" as="geometry" />
         </mxCell>
         <mxCell id="MCk81QqA_Ljth1sdR5JK-171" parent="1" style="text;html=1;align=center;verticalAlign=middle;fontSize=10;fontFamily=Arial;fontColor=#000000;" value="-channels" vertex="1">
           <mxGeometry height="18" width="74" x="1248" y="1710" as="geometry" />
