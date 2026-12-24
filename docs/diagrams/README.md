@@ -1,18 +1,18 @@
 # UML-диаграммы ApiPulse
 
-Исходники диаграмм динамического поведения и статических диаграмм хранятся в draw.io (`.drawio`), рядом лежат PNG для отчёта и просмотра на GitHub. Диаграммы построены по SRS v0.7 и описаны в SDD (представления 009, 014, 020–024) и ADR-0010, ADR-0011.
+Исходники диаграмм динамического поведения и статических диаграмм хранятся в draw.io (`.drawio`), рядом лежат PNG для отчёта и просмотра на GitHub и PDF (одна страница на диаграмму). Диаграммы построены по SRS v0.7 и описаны в SDD (представления 009, 014, 020–024) и ADR-0010, ADR-0011.
 
-| Диаграмма | Исходник | PNG | Назначение |
-|---|---|---|---|
-| Варианты использования | [`use-case.drawio`](use-case.drawio) | [`use-case.png`](use-case.png) | актёры (человек и системы `<<system>>`) и прецеденты UC-01…UC-07 |
-| Активность проверки API | [`activity-check.drawio`](activity-check.drawio) | [`activity-check.png`](activity-check.png) | блочные дорожки: добавление API, проверка, статус, внутреннее уведомление |
-| Состояния проверяемого API | [`state-api.drawio`](state-api.drawio) | [`state-api.png`](state-api.png) | PENDING → WORKING → UNAVAILABLE, удаление API |
-| Последовательность проверки | [`sequence-check.drawio`](sequence-check.drawio) | [`sequence-check.png`](sequence-check.png) | управление списком API, планировщик, проба, статус, внутреннее уведомление |
-| Классы | [`005-class.drawio`](005-class.drawio) | [`005-class.png`](005-class.png) | статическая структура типов, сервисов, портов и реализаций |
-| Компоненты | [`006-component.drawio`](006-component.drawio) | [`006-component.png`](006-component.png) | подсистемы Frontend, Backend и Infrastructure, компоненты, интерфейсы и внешние зависимости |
-| Развёртывание | [`007-deployment.drawio`](007-deployment.drawio) | [`007-deployment.png`](007-deployment.png) | устройства, среды выполнения, артефакты, протоколы и порты |
+| Диаграмма | Исходник | PNG | PDF | Назначение |
+|---|---|---|---|---|
+| Варианты использования | [`use-case.drawio`](use-case.drawio) | [`use-case.png`](use-case.png) | [`use-case.pdf`](use-case.pdf) | актёры (человек и системы `<<system>>`) и прецеденты UC-01…UC-07 |
+| Активность проверки API | [`activity-check.drawio`](activity-check.drawio) | [`activity-check.png`](activity-check.png) | [`activity-check.pdf`](activity-check.pdf) | блочные дорожки: добавление API, проверка, статус, внутреннее уведомление |
+| Состояния проверяемого API | [`state-api.drawio`](state-api.drawio) | [`state-api.png`](state-api.png) | [`state-api.pdf`](state-api.pdf) | PENDING → WORKING → UNAVAILABLE, удаление API |
+| Последовательность проверки | [`sequence-check.drawio`](sequence-check.drawio) | [`sequence-check.png`](sequence-check.png) | [`sequence-check.pdf`](sequence-check.pdf) | управление списком API, планировщик, проба, статус, внутреннее уведомление |
+| Классы | [`005-class.drawio`](005-class.drawio) | [`005-class.png`](005-class.png) | [`005-class.pdf`](005-class.pdf) | статическая структура типов, сервисов, портов и реализаций |
+| Компоненты | [`006-component.drawio`](006-component.drawio) | [`006-component.png`](006-component.png) | [`006-component.pdf`](006-component.pdf) | подсистемы Frontend, Backend и Infrastructure, компоненты, интерфейсы и внешние зависимости |
+| Развёртывание | [`007-deployment.drawio`](007-deployment.drawio) | [`007-deployment.png`](007-deployment.png) | [`007-deployment.pdf`](007-deployment.pdf) | устройства, среды выполнения, артефакты, протоколы и порты |
 
-## Как пересобрать PNG
+## Как пересобрать PNG и PDF
 
 Локально с draw.io desktop:
 
@@ -24,9 +24,17 @@ draw.io -x -f png -s 2 -o sequence-check.png sequence-check.drawio
 draw.io -x -f png -s 2 -o 005-class.png 005-class.drawio
 draw.io -x -f png -s 2 -o 006-component.png 006-component.drawio
 draw.io -x -f png -s 2 -o 007-deployment.png 007-deployment.drawio
+
+draw.io -x -f pdf --crop -o use-case.pdf use-case.drawio
+draw.io -x -f pdf --crop -o activity-check.pdf activity-check.drawio
+draw.io -x -f pdf --crop -o state-api.pdf state-api.drawio
+draw.io -x -f pdf --crop -o sequence-check.pdf sequence-check.drawio
+draw.io -x -f pdf --crop -o 005-class.pdf 005-class.drawio
+draw.io -x -f pdf --crop -o 006-component.pdf 006-component.drawio
+draw.io -x -f pdf --crop -o 007-deployment.pdf 007-deployment.drawio
 ```
 
-Без локальной установки можно открыть `.drawio` в совместимом редакторе (например, diagrams.net) и сохранить PNG. После изменения `.drawio` PNG нужно обновить и закоммитить вместе с исходником.
+Без локальной установки можно открыть `.drawio` в совместимом редакторе (например, diagrams.net) и сохранить PNG. После изменения `.drawio` PNG и PDF нужно обновить и закоммитить вместе с исходником.
 
 ## Связь с документацией
 
